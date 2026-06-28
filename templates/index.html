@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Ollama Chat</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/morphdom@2.7.0/dist/morphdom-umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+		<title>Ollama Chat</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<script src="https://unpkg.com/morphdom@2.7.0/dist/morphdom-umd.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+			rel="stylesheet">
+		<style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: #000; color: #fff; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 
@@ -88,193 +91,261 @@ input[type=range]::-webkit-slider-thumb:hover { box-shadow:0 0 0 2px #fff; }
 #toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:#fff; color:#000; font-size:12px; font-weight:600; padding:8px 16px; border-radius:20px; z-index:100; opacity:0; transition:opacity .2s; pointer-events:none; }
 #toast.show { opacity:1; }
 </style>
-</head>
-<body class="flex h-full">
+	</head>
+	<body class="flex h-full">
 
-<!-- Mobile overlay -->
-<div id="sidebarOverlay" onclick="closeSidebar()"></div>
+		<!-- Mobile overlay -->
+		<div id="sidebarOverlay" onclick="closeSidebar()"></div>
 
-<!-- Toast -->
-<div id="toast">Copied!</div>
+		<!-- Toast -->
+		<div id="toast">Copied!</div>
 
-<!-- ═══ SIDEBAR ═══ -->
-<aside id="sidebar" class="w-64 flex-shrink-0 bg-[#050505] border-r border-[#1a1a1a] flex flex-col h-full">
-  <div class="flex items-center justify-between px-3 py-3 border-b border-[#1a1a1a]">
-    <div class="flex items-center gap-2">
-      <div class="w-6 h-6 bg-white rounded flex items-center justify-center flex-shrink-0">
-        <svg class="w-3.5 h-3.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
-      </div>
-      <span class="text-sm font-semibold text-white tracking-tight">Ollama</span>
-    </div>
-    <div class="flex items-center gap-1">
-      <button onclick="openSettings()" class="p-1.5 rounded-md hover:bg-white/10 text-[#555] hover:text-white transition-colors" title="Settings">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
-      </button>
-    </div>
-  </div>
+		<!-- ═══ SIDEBAR ═══ -->
+		<aside id="sidebar"
+			class="w-64 flex-shrink-0 bg-[#050505] border-r border-[#1a1a1a] flex flex-col h-full">
+			<div
+				class="flex items-center justify-between px-3 py-3 border-b border-[#1a1a1a]">
+				<div class="flex items-center gap-2">
+					<div
+						class="w-6 h-6 bg-white rounded flex items-center justify-center flex-shrink-0">
+						<svg class="w-3.5 h-3.5 text-black" fill="currentColor"
+							viewBox="0 0 24 24"><path
+								d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" /></svg>
+					</div>
+					<span class="text-sm font-semibold text-white tracking-tight">Ollama</span>
+				</div>
+				<div class="flex items-center gap-1">
+					<button onclick="openSettings()"
+						class="p-1.5 rounded-md hover:bg-white/10 text-[#555] hover:text-white transition-colors"
+						title="Settings">
+						<svg class="w-4 h-4" fill="none" stroke="currentColor"
+							viewBox="0 0 24 24"><path stroke-width="1.8"
+								d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><circle
+								cx="12" cy="12" r="3" /></svg>
+					</button>
+				</div>
+			</div>
 
-  <div class="px-2 py-2 border-b border-[#111]">
-    <button onclick="createNewChat()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#777] hover:text-white hover:bg-white/5 transition-all">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-      New conversation
-    </button>
-  </div>
+			<div class="px-2 py-2 border-b border-[#111]">
+				<button onclick="createNewChat()"
+					class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#777] hover:text-white hover:bg-white/5 transition-all">
+					<svg class="w-4 h-4" fill="none" stroke="currentColor"
+						viewBox="0 0 24 24"><path stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+					New conversation
+				</button>
+			</div>
 
-  <div id="chatHistory" class="flex-1 overflow-y-auto px-2 py-2 space-y-0.5"></div>
+			<div id="chatHistory"
+				class="flex-1 overflow-y-auto px-2 py-2 space-y-0.5"></div>
 
-  <div class="p-3 border-t border-[#111]">
-    <button onclick="openSettings()" class="w-full flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-white/5 transition-colors group">
-      <div class="w-2 h-2 rounded-full bg-[#22c55e] flex-shrink-0" id="statusDot"></div>
-      <span id="modelBadge" class="text-xs font-mono text-[#555] group-hover:text-[#999] truncate transition-colors">no model</span>
-    </button>
-  </div>
-</aside>
+			<div class="p-3 border-t border-[#111]">
+				<button onclick="openSettings()"
+					class="w-full flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-white/5 transition-colors group">
+					<div class="w-2 h-2 rounded-full bg-[#22c55e] flex-shrink-0"
+						id="statusDot"></div>
+					<span id="modelBadge"
+						class="text-xs font-mono text-[#555] group-hover:text-[#999] truncate transition-colors">no
+						model</span>
+				</button>
+			</div>
+		</aside>
 
-<!-- ═══ MAIN ═══ -->
-<main class="flex-1 flex flex-col h-full overflow-hidden">
+		<!-- ═══ MAIN ═══ -->
+		<main class="flex-1 flex flex-col h-full overflow-hidden">
 
-  <!-- Header -->
-  <header class="flex-shrink-0 flex items-center justify-between px-4 h-12 border-b border-[#1a1a1a] bg-[#030303]">
-    <div class="flex items-center gap-3 min-w-0">
-      <button onclick="toggleSidebar()" class="p-1.5 rounded-md hover:bg-white/10 text-[#444] hover:text-white transition-colors flex-shrink-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <div class="flex items-center gap-1.5 min-w-0">
-        <span id="headerTitle" class="text-sm font-medium text-[#777] truncate"></span>
-        <button id="renameBtn" onclick="startRename()" class="hidden flex-shrink-0 p-1 rounded hover:bg-white/10 text-[#333] hover:text-[#888] transition-colors">
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="flex items-center gap-1 flex-shrink-0">
-      <button onclick="exportChat()" title="Export chat" class="p-1.5 rounded-md hover:bg-white/10 text-[#333] hover:text-[#888] transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-      </button>
-      <button onclick="clearChat()" title="Clear messages" class="p-1.5 rounded-md hover:bg-white/10 text-[#333] hover:text-[#888] transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-      </button>
-    </div>
-  </header>
+			<!-- Header -->
+			<header
+				class="flex-shrink-0 flex items-center justify-between px-4 h-12 border-b border-[#1a1a1a] bg-[#030303]">
+				<div class="flex items-center gap-3 min-w-0">
+					<button onclick="toggleSidebar()"
+						class="p-1.5 rounded-md hover:bg-white/10 text-[#444] hover:text-white transition-colors flex-shrink-0">
+						<svg class="w-4 h-4" fill="none" stroke="currentColor"
+							viewBox="0 0 24 24"><path stroke-width="2"
+								d="M4 6h16M4 12h16M4 18h16" /></svg>
+					</button>
+					<div class="flex items-center gap-1.5 min-w-0">
+						<span id="headerTitle"
+							class="text-sm font-medium text-[#777] truncate"></span>
+						<button id="renameBtn" onclick="startRename()"
+							class="hidden flex-shrink-0 p-1 rounded hover:bg-white/10 text-[#333] hover:text-[#888] transition-colors">
+							<svg class="w-3 h-3" fill="none" stroke="currentColor"
+								viewBox="0 0 24 24"><path stroke-width="2"
+									d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+						</button>
+					</div>
+				</div>
+				<div class="flex items-center gap-1 flex-shrink-0">
+					<button onclick="exportChat()" title="Export chat"
+						class="p-1.5 rounded-md hover:bg-white/10 text-[#333] hover:text-[#888] transition-colors">
+						<svg class="w-4 h-4" fill="none" stroke="currentColor"
+							viewBox="0 0 24 24"><path stroke-width="1.8"
+								d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+					</button>
+					<button onclick="clearChat()" title="Clear messages"
+						class="p-1.5 rounded-md hover:bg-white/10 text-[#333] hover:text-[#888] transition-colors">
+						<svg class="w-4 h-4" fill="none" stroke="currentColor"
+							viewBox="0 0 24 24"><path stroke-width="1.8"
+								d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+					</button>
+				</div>
+			</header>
 
-  <!-- Messages -->
-  <div id="messagesArea" class="flex-1 overflow-y-auto bg-[#030303]">
+			<!-- Messages -->
+			<div id="messagesArea" class="flex-1 overflow-y-auto bg-[#030303]">
 
-    <!-- Empty state -->
-    <div id="emptyState" class="flex flex-col items-center justify-center h-full px-6 text-center">
-      <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-5 shadow-[0_0_40px_rgba(255,255,255,0.07)]">
-        <svg class="w-7 h-7 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
-      </div>
-      <h2 class="text-white font-semibold text-lg mb-1">What should we explore?</h2>
-      <p id="emptySubtitle" class="text-[#444] text-sm mb-7">Pick a model in settings to begin</p>
-      <div id="suggestionChips" class="flex flex-wrap gap-2 justify-center max-w-sm"></div>
-    </div>
+				<!-- Empty state -->
+				<div id="emptyState"
+					class="flex flex-col items-center justify-center h-full px-6 text-center">
+					<div
+						class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-5 shadow-[0_0_40px_rgba(255,255,255,0.07)]">
+						<svg class="w-7 h-7 text-black" fill="currentColor"
+							viewBox="0 0 24 24"><path
+								d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" /></svg>
+					</div>
+					<h2 class="text-white font-semibold text-lg mb-1">What should we
+						explore?</h2>
+					<p id="emptySubtitle" class="text-[#444] text-sm mb-7">Pick a model in
+						settings to begin</p>
+					<div id="suggestionChips"
+						class="flex flex-wrap gap-2 justify-center max-w-sm"></div>
+				</div>
 
-    <!-- Message list -->
-    <div id="messageList" class="hidden max-w-2xl mx-auto w-full px-4 py-6 space-y-1 pb-4"></div>
-  </div>
+				<!-- Message list -->
+				<div id="messageList"
+					class="hidden max-w-2xl mx-auto w-full px-4 py-6 space-y-1 pb-4"></div>
+			</div>
 
-  <!-- Input -->
-  <div class="flex-shrink-0 bg-[#030303] border-t border-[#1a1a1a] p-3 md:p-4">
-    <div class="max-w-2xl mx-auto">
-      <div class="relative bg-[#0d0d0d] border border-[#2a2a2a] rounded-xl focus-within:border-[#444] transition-colors">
-        <textarea id="userInput" rows="1"
-          class="w-full bg-transparent text-white text-sm px-4 pt-3.5 pb-11 placeholder-[#333] focus:outline-none leading-relaxed"
-          placeholder="Ask anything…"
-          onkeydown="handleKey(event)"
-          oninput="autoResize(this)"></textarea>
-        <div class="absolute bottom-0 left-0 right-0 flex items-center justify-between px-3 py-2.5">
-          <span class="text-[10px] text-[#2a2a2a] hidden md:block select-none">⏎ send · ⇧⏎ newline</span>
-          <span class="text-[10px] text-[#2a2a2a] md:hidden select-none">tap send →</span>
-          <div class="flex items-center gap-2">
-            <button id="stopBtn" onclick="stopGeneration()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#333] bg-[#111] text-[#999] hover:text-white text-xs transition-colors">
-              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
-              Stop
-            </button>
-            <button id="sendBtn" onclick="sendMessage()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0e0e0] text-black text-xs font-semibold transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"/></svg>
-              Send
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</main>
+			<!-- Input -->
+			<div class="flex-shrink-0 bg-[#030303] border-t border-[#1a1a1a] p-3 md:p-4">
+				<div class="max-w-2xl mx-auto">
+					<div
+						class="relative bg-[#0d0d0d] border border-[#2a2a2a] rounded-xl focus-within:border-[#444] transition-colors">
+						<textarea id="userInput" rows="1"
+							class="w-full bg-transparent text-white text-sm px-4 pt-3.5 pb-11 placeholder-[#333] focus:outline-none leading-relaxed"
+							placeholder="Ask anything…"
+							onkeydown="handleKey(event)"
+							oninput="autoResize(this)"></textarea>
+						<div
+							class="absolute bottom-0 left-0 right-0 flex items-center justify-between px-3 py-2.5">
+							<span class="text-[10px] text-[#2a2a2a] hidden md:block select-none">⏎
+								send · ⇧⏎ newline</span>
+							<span class="text-[10px] text-[#2a2a2a] md:hidden select-none">tap send
+								→</span>
+							<div class="flex items-center gap-2">
+								<button id="stopBtn" onclick="stopGeneration()"
+									class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#333] bg-[#111] text-[#999] hover:text-white text-xs transition-colors">
+									<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><rect
+											x="6" y="6" width="12" height="12" rx="1" /></svg>
+									Stop
+								</button>
+								<button id="sendBtn" onclick="sendMessage()"
+									class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0e0e0] text-black text-xs font-semibold transition-colors">
+									<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+										viewBox="0 0 24 24"><path stroke-width="2.5"
+											d="M5 12h14M12 5l7 7-7 7" /></svg>
+									Send
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
 
-<!-- ═══ SETTINGS MODAL ═══ -->
-<div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 bg-black/80 backdrop-blur-sm">
-  <div class="bg-[#080808] border border-[#222] rounded-t-2xl md:rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
-    <div class="sticky top-0 bg-[#080808] border-b border-[#1a1a1a] flex items-center justify-between px-5 py-4">
-      <h2 class="text-sm font-semibold text-white">Settings</h2>
-      <button onclick="closeSettings()" class="p-1.5 rounded-md hover:bg-white/10 text-[#555] hover:text-white transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
+		<!-- ═══ SETTINGS MODAL ═══ -->
+		<div id="settingsModal"
+			class="hidden fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 bg-black/80 backdrop-blur-sm">
+			<div
+				class="bg-[#080808] border border-[#222] rounded-t-2xl md:rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
+				<div
+					class="sticky top-0 bg-[#080808] border-b border-[#1a1a1a] flex items-center justify-between px-5 py-4">
+					<h2 class="text-sm font-semibold text-white">Settings</h2>
+					<button onclick="closeSettings()"
+						class="p-1.5 rounded-md hover:bg-white/10 text-[#555] hover:text-white transition-colors">
+						<svg class="w-4 h-4" fill="none" stroke="currentColor"
+							viewBox="0 0 24 24"><path stroke-width="2"
+								d="M6 18L18 6M6 6l12 12" /></svg>
+					</button>
+				</div>
 
-    <div class="p-5 space-y-7">
-      <!-- Connection -->
-      <section>
-        <p class="text-[10px] font-semibold uppercase tracking-widest text-[#444] mb-3">Connection</p>
-        <div class="space-y-3">
-          <div>
-            <label class="text-xs text-[#666] block mb-1.5">API Base URL</label>
-            <div class="flex gap-2">
-              <input type="url" id="apiUrl" value="http://localhost:11434"
-                class="flex-1 bg-[#0d0d0d] border border-[#222] focus:border-[#444] text-white text-sm px-3 py-2 rounded-lg outline-none font-mono placeholder-[#333]">
-              <button onclick="testConn()" class="px-3 py-2 bg-[#0d0d0d] border border-[#222] hover:border-[#444] text-[#666] hover:text-white text-xs rounded-lg transition-all flex-shrink-0">Test</button>
-            </div>
-            <p id="connMsg" class="text-[11px] mt-1.5 text-[#444]"></p>
-          </div>
-          <div>
-            <label class="text-xs text-[#666] block mb-1.5">Model</label>
-            <select id="modelSel" class="w-full bg-[#0d0d0d] border border-[#222] focus:border-[#444] text-white text-sm px-3 py-2.5 rounded-lg outline-none appearance-none">
-              <option value="">— connect first —</option>
-            </select>
-            <button onclick="loadModels()" class="text-[11px] text-[#444] hover:text-[#888] mt-1.5 transition-colors">↻ Refresh models</button>
-          </div>
-        </div>
-      </section>
+				<div class="p-5 space-y-7">
+					<!-- Connection -->
+					<section>
+						<p
+							class="text-[10px] font-semibold uppercase tracking-widest text-[#444] mb-3">Connection</p>
+						<div class="space-y-3">
+							<div>
+								<label class="text-xs text-[#666] block mb-1.5">API Base URL</label>
+								<div class="flex gap-2">
+									<input type="url" id="apiUrl" value="http://localhost:11434"
+										class="flex-1 bg-[#0d0d0d] border border-[#222] focus:border-[#444] text-white text-sm px-3 py-2 rounded-lg outline-none font-mono placeholder-[#333]">
+									<button onclick="testConn()"
+										class="px-3 py-2 bg-[#0d0d0d] border border-[#222] hover:border-[#444] text-[#666] hover:text-white text-xs rounded-lg transition-all flex-shrink-0">Test</button>
+								</div>
+								<p id="connMsg" class="text-[11px] mt-1.5 text-[#444]"></p>
+							</div>
+							<div>
+								<label class="text-xs text-[#666] block mb-1.5">Model</label>
+								<select id="modelSel"
+									class="w-full bg-[#0d0d0d] border border-[#222] focus:border-[#444] text-white text-sm px-3 py-2.5 rounded-lg outline-none appearance-none">
+									<option value>— connect first —</option>
+								</select>
+								<button onclick="loadModels()"
+									class="text-[11px] text-[#444] hover:text-[#888] mt-1.5 transition-colors">↻
+									Refresh models</button>
+							</div>
+						</div>
+					</section>
 
-      <!-- Personalities -->
-      <section>
-        <p class="text-[10px] font-semibold uppercase tracking-widest text-[#444] mb-3">Personality</p>
-        <div class="grid grid-cols-2 gap-2 mb-3" id="personaGrid"></div>
-        <div>
-          <label class="text-xs text-[#666] block mb-1.5">System prompt</label>
-          <textarea id="systemPrompt" rows="4"
-            class="w-full bg-[#0d0d0d] border border-[#222] focus:border-[#444] text-white text-sm px-3 py-2.5 rounded-lg outline-none placeholder-[#333] leading-relaxed"
-            placeholder="You are a helpful assistant…"></textarea>
-        </div>
-      </section>
+					<!-- Personalities -->
+					<section>
+						<p
+							class="text-[10px] font-semibold uppercase tracking-widest text-[#444] mb-3">Personality</p>
+						<div class="grid grid-cols-2 gap-2 mb-3" id="personaGrid"></div>
+						<div>
+							<label class="text-xs text-[#666] block mb-1.5">System prompt</label>
+							<textarea id="systemPrompt" rows="4"
+								class="w-full bg-[#0d0d0d] border border-[#222] focus:border-[#444] text-white text-sm px-3 py-2.5 rounded-lg outline-none placeholder-[#333] leading-relaxed"
+								placeholder="You are a helpful assistant…"></textarea>
+						</div>
+					</section>
 
-      <!-- Model Params -->
-      <section>
-        <p class="text-[10px] font-semibold uppercase tracking-widest text-[#444] mb-4">Model Parameters</p>
-        <div class="space-y-5" id="paramSliders"></div>
-      </section>
-    </div>
+					<!-- Model Params -->
+					<section>
+						<p
+							class="text-[10px] font-semibold uppercase tracking-widest text-[#444] mb-4">Model
+							Parameters</p>
+						<div class="space-y-5" id="paramSliders"></div>
+					</section>
+				</div>
 
-    <div class="sticky bottom-0 bg-[#080808] border-t border-[#1a1a1a] p-4">
-      <button onclick="saveSettings()" class="w-full py-2.5 bg-white hover:bg-[#e8e8e8] text-black text-sm font-bold rounded-xl transition-colors">Save settings</button>
-    </div>
-  </div>
-</div>
+				<div class="sticky bottom-0 bg-[#080808] border-t border-[#1a1a1a] p-4">
+					<button onclick="saveSettings()"
+						class="w-full py-2.5 bg-white hover:bg-[#e8e8e8] text-black text-sm font-bold rounded-xl transition-colors">Save
+						settings</button>
+				</div>
+			</div>
+		</div>
 
-<!-- ═══ RENAME MODAL ═══ -->
-<div id="renameModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-  <div class="bg-[#080808] border border-[#222] rounded-xl w-full max-w-sm p-5 shadow-2xl">
-    <h3 class="text-sm font-semibold text-white mb-3">Rename conversation</h3>
-    <input type="text" id="renameInput"
-      class="w-full bg-[#0d0d0d] border border-[#222] focus:border-[#444] text-white text-sm px-3 py-2.5 rounded-lg outline-none mb-3"
-      placeholder="Give this chat a name…">
-    <div class="flex gap-2">
-      <button onclick="closeRename()" class="flex-1 py-2 bg-[#0d0d0d] border border-[#222] hover:border-[#333] text-[#666] hover:text-white text-sm rounded-lg transition-colors">Cancel</button>
-      <button onclick="confirmRename()" class="flex-1 py-2 bg-white hover:bg-[#e8e8e8] text-black text-sm font-semibold rounded-lg transition-colors">Rename</button>
-    </div>
-  </div>
-</div>
+		<!-- ═══ RENAME MODAL ═══ -->
+		<div id="renameModal"
+			class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+			<div
+				class="bg-[#080808] border border-[#222] rounded-xl w-full max-w-sm p-5 shadow-2xl">
+				<h3 class="text-sm font-semibold text-white mb-3">Rename conversation</h3>
+				<input type="text" id="renameInput"
+					class="w-full bg-[#0d0d0d] border border-[#222] focus:border-[#444] text-white text-sm px-3 py-2.5 rounded-lg outline-none mb-3"
+					placeholder="Give this chat a name…">
+				<div class="flex gap-2">
+					<button onclick="closeRename()"
+						class="flex-1 py-2 bg-[#0d0d0d] border border-[#222] hover:border-[#333] text-[#666] hover:text-white text-sm rounded-lg transition-colors">Cancel</button>
+					<button onclick="confirmRename()"
+						class="flex-1 py-2 bg-white hover:bg-[#e8e8e8] text-black text-sm font-semibold rounded-lg transition-colors">Rename</button>
+				</div>
+			</div>
+		</div>
 
-<script>
+		<script>
 // ══════════════════════════════════════════════════
 // STATE
 // ══════════════════════════════════════════════════
@@ -486,12 +557,14 @@ function msgHTML(m, idx) {
       <div class="max-w-[80%] md:max-w-[70%] bg-[#111] border border-[#222] text-white text-sm px-4 py-3 rounded-2xl rounded-tr-md leading-relaxed">${esc(m.content).replace(/\n/g,'<br>')}</div>
     </div>`;
   }
+  
   return `<div class="msg-in msg-wrap mb-7">
     <div class="flex items-start gap-3">
       <div class="w-7 h-7 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 shadow-[0_0_12px_rgba(255,255,255,0.08)]">
         <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
       </div>
       <div class="flex-1 min-w-0">
+        ${renderThinking(m.thinking, false)}
         <div class="prose text-sm text-[#d0d0d0] leading-relaxed">${formatMD(m.content)}</div>
         <div class="msg-actions flex items-center gap-1.5 mt-2.5">
           <button class="action-btn" onclick="copyMsg(this, ${idx})">
@@ -573,12 +646,10 @@ async function sendMessage() {
   chat.updatedAt = ts();
   input.value = ''; autoResize(input);
 
-  // Auto title from user text immediately
   if (isFirst) {
     chat.title = text.slice(0, 50) + (text.length > 50 ? '…' : '');
     save(); renderHistory();
     if (currentId === chat.id) document.getElementById('headerTitle').textContent = chat.title;
-    // Then ask model for a better title async
     autoRename(chat.id, text);
   } else {
     save();
@@ -586,7 +657,6 @@ async function sendMessage() {
 
   renderMessages();
 
-  // Append bot bubble with typing indicator
   const list = document.getElementById('messageList');
   list.classList.remove('hidden');
   document.getElementById('emptyState').classList.add('hidden');
@@ -600,6 +670,7 @@ async function sendMessage() {
       <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
     </div>
     <div class="flex-1 min-w-0">
+      <div id="${bubbleId}_thinking"></div>
       <div id="${bubbleId}_prose" class="prose text-sm text-[#d0d0d0] leading-relaxed"><span class="flex gap-1.5 items-center h-5"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
     </div>
   </div>`;
@@ -613,15 +684,13 @@ async function sendMessage() {
   document.getElementById('sendBtn').classList.add('opacity-40', 'pointer-events-none');
 
   const proseEl = document.getElementById(`${bubbleId}_prose`);
+  const thinkingContainer = document.getElementById(`${bubbleId}_thinking`);
   let full = '';
+  let currentThinking = '';
   let rafPending = false;
 
-  // Render markdown per-token for dynamic view.
   proseEl.innerHTML = '<span class="stream-cursor">▍</span>';
 
-
-
-  // Add a blinking cursor style once
   if (!document.getElementById('cursorStyle')) {
     const s = document.createElement('style');
     s.id = 'cursorStyle';
@@ -629,7 +698,6 @@ async function sendMessage() {
     document.head.appendChild(s);
   }
 
-  // Build messages array
   const msgs = [];
   if (cfg.systemPrompt) msgs.push({ role:'system', content: cfg.systemPrompt });
   chat.messages.forEach(m => msgs.push({ role:m.role, content:m.content }));
@@ -648,9 +716,7 @@ async function sendMessage() {
       signal: abortCtrl.signal
     });
 
-    if (!res.ok || !res.body) {
-      throw new Error(`Server responded with ${res.status}`);
-    }
+    if (!res.ok || !res.body) throw new Error(`Server responded with ${res.status}`);
 
     const reader = res.body.getReader();
     const dec = new TextDecoder();
@@ -662,60 +728,60 @@ async function sendMessage() {
       if (!line) return;
       try {
         const j = JSON.parse(line);
-        if (j.error) {
-          streamError = j.error;
-          return;
+        if (j.error) { streamError = j.error; return; }
+        
+        if (j.message && j.message.thinking) {
+          currentThinking += j.message.thinking;
+          thinkingContainer.innerHTML = renderThinking(currentThinking, true);
+          scrollBottom();
         }
+        
         if (j.message?.content) {
+          // If content generation has started, finalize any active thinking view to static closed style
+          if (currentThinking && thinkingContainer.querySelector('.dot')) {
+            thinkingContainer.innerHTML = renderThinking(currentThinking, false);
+          }
+          
           full += j.message.content;
           if (!rafPending) {
             rafPending = true;
             requestAnimationFrame(() => {
               const temp = document.createElement('div');
               temp.innerHTML = formatMD(full) + '<span class="stream-cursor">▍</span>';
-              if (typeof morphdom !== 'undefined') {
-                morphdom(proseEl, temp, { childrenOnly: true });
-              } else {
-                proseEl.innerHTML = temp.innerHTML;
-              }
+              if (typeof morphdom !== 'undefined') morphdom(proseEl, temp, { childrenOnly: true });
+              else proseEl.innerHTML = temp.innerHTML;
               scrollBottom();
               rafPending = false;
             });
           }
         }
-      } catch (err) {
-        console.error('[STREAM] Failed to parse line:', err.message);
-      }
+      } catch (err) { console.error('[STREAM] Failed to parse line:', err.message); }
     };
 
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-
       buffer += dec.decode(value, { stream: true });
-
-      // Process complete newline-delimited JSON objects as they arrive;
-      // keep any trailing partial line in the buffer for the next read.
       let lines = buffer.split('\n');
       buffer = lines.pop();
       for (const rawLine of lines) handleLine(rawLine);
-
       if (streamError) break;
     }
-
-    // Flush a final line that arrived without a trailing newline.
     if (!streamError && buffer.trim()) handleLine(buffer);
-
     if (streamError) throw new Error(streamError);
 
-    // Stream done — do ONE markdown render now
-    chat.messages.push({ role:'assistant', content: full });
+    // Finalize thinking block status on clean end
+    if (currentThinking) {
+      thinkingContainer.innerHTML = renderThinking(currentThinking, false);
+    }
+
+    chat.messages.push({ role:'assistant', content: full, ...(currentThinking && { thinking: currentThinking }) });
     chat.updatedAt = ts();
     save(); renderHistory();
 
     const idx = chat.messages.length - 1;
     proseEl.innerHTML = formatMD(full);
-    // Inject action buttons
+    
     const actionsDiv = document.createElement('div');
     actionsDiv.className = 'msg-actions flex items-center gap-1.5 mt-2.5';
     actionsDiv.innerHTML = `
@@ -734,14 +800,20 @@ async function sendMessage() {
     proseEl.parentElement.appendChild(actionsDiv);
 
   } catch (e) {
+    // Finalize thinking status on error/abort interruption
+    if (currentThinking) {
+      thinkingContainer.innerHTML = renderThinking(currentThinking, false);
+    } else {
+      thinkingContainer.innerHTML = '';
+    }
+
     if (e.name !== 'AbortError') {
       proseEl.innerHTML = `<span class="text-red-400 text-xs">Error: ${esc(e.message)}</span>`;
     } else {
       if (full) {
-        chat.messages.push({ role:'assistant', content: full });
+        chat.messages.push({ role:'assistant', content: full, ...(currentThinking && { thinking: currentThinking }) });
         save();
       }
-      // Render whatever we got, then append a stopped badge
       proseEl.innerHTML = (full ? formatMD(full) : '') +
         '<p class="mt-2"><span class="text-[10px] text-[#444] bg-[#111] border border-[#222] px-2 py-0.5 rounded-full">generation stopped</span></p>';
     }
@@ -754,6 +826,40 @@ async function sendMessage() {
 }
 
 function stopGeneration() { if (abortCtrl) abortCtrl.abort(); }
+
+function renderThinking(thinkingContent, isGenerating) {
+  if ((!thinkingContent || thinkingContent.trim().length === 0) && !isGenerating) return '';
+
+  if (isGenerating) {
+    return `
+      <details open class="mb-3 text-[11px] text-[#666] border border-[#222] bg-[#050505] rounded-lg overflow-hidden transition-all">
+        <summary class="px-3 py-2 cursor-pointer hover:bg-[#111] outline-none select-none flex items-center gap-2">
+          <svg class="w-3 h-3 animate-spin text-[#666]" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <span>Thinking</span>
+        </summary>
+        <div class="px-3 py-2 border-t border-[#222] text-[#666] prose prose-invert max-w-none text-[11px] leading-relaxed font-mono">
+          ${formatMD(thinkingContent)}<span class="stream-cursor">▍</span>
+        </div>
+      </details>`;
+  }
+
+  // Final static state when completed (Dropdown is closed by default, green checkmark icon)
+  return `
+    <details class="mb-3 text-[11px] text-[#666] border border-[#222] bg-[#050505] rounded-lg overflow-hidden transition-all">
+      <summary class="px-3 py-2 cursor-pointer hover:bg-[#111] outline-none select-none flex items-center gap-2">
+        <svg class="w-3 h-3 text-[#22c55e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        Thought process
+      </summary>
+      <div class="px-3 py-2 border-t border-[#222] text-[#999] prose prose-invert max-w-none text-[11px] leading-relaxed font-mono">
+        ${formatMD(thinkingContent)}
+      </div>
+    </details>`;
+}
 
 // ══════════════════════════════════════════════════
 // SETTINGS
@@ -953,5 +1059,5 @@ document.getElementById('settingsModal').addEventListener('click', e => {
 
 init();
 </script>
-</body>
+	</body>
 </html>

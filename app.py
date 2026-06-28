@@ -45,6 +45,7 @@ def chat():
                         line_num += 1
                         t = time.monotonic() - t_start
                         print(f"[OLLAMA LINE] #{line_num} t={t:.3f}s len={len(line)}B", file=sys.stderr, flush=True)
+                        print(f"[Actual Line] {line}")
                         yield line + b"\n"
                         t2 = time.monotonic() - t_start
                         print(f"[FLASK YIELD] #{line_num} t={t2:.3f}s (yield took {t2-t:.3f}s)", file=sys.stderr, flush=True)
